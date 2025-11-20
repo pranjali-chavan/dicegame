@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dice Game — 3 or 4 Players</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Dice Game</h1>
+      <div class="controls">
+        <label for="numPlayers">Players</label>
+        <select id="numPlayers" aria-label="Number of players">
+          <option value="3">3 Players</option>
+          <option value="4">4 Players</option>
+        </select>
+
+        <label for="targetScore">Target</label>
+        <input id="targetScore" type="number" min="10" value="50" aria-label="Target score" />
+
+        <button id="newGameBtn">New Game</button>
+      </div>
+    </header>
+
+    <section id="playersBoard" class="players-board" aria-live="polite">
+      <!-- Player cards injected here by JS -->
+    </section>
+
+    <section class="game-panel">
+      <div class="dice-area" aria-hidden="false" id="diceArea" title="Dice">
+        <div id="dice" class="dice">⚀</div>
+      </div>
+
+      <div class="actions">
+        <button id="rollBtn" class="btn">Roll 🎲</button>
+        <button id="holdBtn" class="btn secondary">Hold ✋</button>
+
+        <div class="round-info">
+          <p>Current player: <span id="currentLabel">—</span></p>
+          <p>Round score: <span id="roundScore">0</span></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built with HTML/CSS/JS · Responsive & Accessible</small>
+    </footer>
+  </main>
+
+  <!-- 🎵 AUDIO FILES (make sure they exist in assets/audio/) -->
+  <audio id="rollSound" src="assets/dice-142528.mp3" preload="auto"></audio>
+  <audio id="holdSound" src="assets/hold.mp3" preload="auto"></audio>
+  <audio id="winSound" src="assets/winner-game-sound-404167.mp3" preload="auto"></audio>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
